@@ -1,0 +1,92 @@
+import bpy
+import csv
+import os
+
+class OBJECT_OT_csv_reportgen(bpy.types.Operator):
+    bl_idname = "object.csv_reportgen"
+    bl_label = "Minimal Operator"
+    bl_description = "Generate the CSV Output File to save the Rotation and Transform Data."
+
+    def execute(self, context):
+        #save measured data using a keyframe.
+        bpy.ops.anim.keyframe_insert_menu(type='BUILTIN_KSI_LocRot')
+        
+        #GATHER BLENDER DATA IN LISTS
+
+        #collect Quaternion in Quaternion value list
+        quat = bpy.context.active_object.rotation_quaternion
+        quatlist = []
+        for angle in quat:
+            quatlist.append(round(angle,5))
+        print("quatlist: "+ str(quatlist))
+
+        #convert Quat into Euler and store Euler values in list
+        euler = quat.to_euler('XYZ')
+        eulerlist = []
+        for angle in euler:
+            eulerlist.append(round(angle,5))
+        print("eulerlist: "+str(eulerlist))
+
+        #collect location data in location value list
+        location = bpy.context.active_object.location
+        locatlist = []
+        for loc in location:
+            locatlist.append(round(loc,5))
+        print("locationlist: "+str(locatlist))
+        
+        nametemp = bpy.context.active_object.name
+        eul_headerlist = ["X Axis","Y Axis","Z Axis"]
+        quat_headerlist = ["W Axis","X Axis","Y Axis","Z Axis"]
+
+        #Set CSV PATH
+        if not os.path.isdir(bpy.path.abspath("//Tabellenauswertung/")):
+            os.mkdir(bpy.path.abspath("//Tabellenauswertung/"))
+        nametemp = bpy.context.active_object.name
+        csvpath =bpy.path.abspath("//Tabellenauswertung/"+str(nametemp))
+        #generate CSV
+        with open(csvpath+"_transform.csv", "w", newline='') as fp:
+            wr = csv.writer(fp, dialect='excel',delimiter=';')
+            #Location output
+            wr.writerow(eul_headerlist)
+            wr.writerow(locatlist)
+            fp.close()
+
+        with open(csvpath+"_euler_rotation.csv", "w", newline='') as fp:
+            wr = csv.writer(fp, dialect='excel',delimiter=';')
+            #Location output
+            wr.writerow(eul_headerlist)
+            wr.writerow(eulerlist)
+            fp.close()
+
+        with open(csvpath+"_quaternion_rotation.csv", "w", newline='') as fp:
+            wr = csv.writer(fp, dialect='excel',delimiter=';')
+            #Location output
+            wr.writerow(quat_headerlist)
+            wr.writerow(quatlist)
+            fp.close()
+            '''
+
+            #Euler rotation output
+            wr.writerow([""])
+            wr.writerow(["Rotation nach Euler:"])
+            wr.writerow(eul_headerlist)
+            wr.writerow(eulerlist)
+            #Quaternion rotation output
+            wr.writerow([""])
+            wr.writerow(["Rotation nach Quaternion:"])
+            wr.writerow(quat_headerlist)
+            wr.writerow(quatlist)
+            fp.close()
+            '''
+        print("Created CSV  File")
+
+        
+        nametemp = bpy.context.active_object.name
+        screenpath =bpy.path.abspath("//screenshots/"+str(nametemp)+".png")
+        try:
+            bpy.ops.screen.screenshot(filepath=screenpath, check_existing=True)
+            print("screenshot saved under "+str(screenpath))
+        except:
+            print("could not save screenshot")
+        return {'FINISHED'}
+
