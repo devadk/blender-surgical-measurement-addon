@@ -6,17 +6,21 @@ class VIEW3D_PT_transform_report(bpy.types.Panel):
     bl_category = "object distance measuring"    #Name des ganzen Panels
     bl_space_type ="VIEW_3D"
     bl_region_type ="UI"
-    
+
     @classmethod
     def poll(cls, context):
-        return len(bpy.context.scene.objects) > 0
+        return (context.active_object is not None)
+
+    def draw_header(self, context):
+        layout = self.layout
+        layout.label(text=  "Addon von Adrian Kilian",icon="HAND")
+
     def draw(self,context):
         layout = self.layout
         scene = context.scene
-
         #copy target
         row = layout.row()
-        row.label(text="Addon von Adrian Kilian",icon="HAND")
+        row.label()
         row = layout.split()
         row.label(text="Duplicate Result, then:")
         row = layout.row()

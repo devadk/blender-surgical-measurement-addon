@@ -1,7 +1,14 @@
 import bpy
 import csv
 import os
+"""
+# somewhere in the add-on code
 
+import messagebox
+
+msg = 'Message Text'
+bpy.ops.message.messagebox('INVOKE_DEFAULT', message = msg)
+"""
 class OBJECT_OT_csv_reportgen(bpy.types.Operator):
     bl_idname = "object.csv_reportgen"
     bl_label = "Minimal Operator"
