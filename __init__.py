@@ -14,9 +14,9 @@
 bl_info = {
     "name" : "Transform_Report_Addon",
     "author" : "Adrian Kilian",
-    "description" : "Measure ",
+    "description" : "Measure an Objects Transform compared to previous state.",
     "blender" : (2, 80, 0),
-    "version" : (0, 0, 1),
+    "version" : (0, 0, 3),
     "location" : "View3D",
     "warning" : "",
     "category" : "Object"
@@ -24,12 +24,12 @@ bl_info = {
 
 import bpy
 from . rename_copy import OBJECT_OT_rename_copy,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard
-from . ui_panel import VIEW3D_PT_transform_report
+from . ui_panel import VIEW3D_PT_transform_report_pre,VIEW3D_PT_transform_report_setup, VIEW3D_PT_transform_report_measure
 from . reset_locrot import OBJECT_OT_reset_locrot
 from . csv_reportgen import OBJECT_OT_csv_reportgen
 
 
-classes = (OBJECT_OT_rename_copy,VIEW3D_PT_transform_report, OBJECT_OT_reset_locrot,OBJECT_OT_csv_reportgen,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard)
+classes = (OBJECT_OT_rename_copy,VIEW3D_PT_transform_report_pre,VIEW3D_PT_transform_report_setup,VIEW3D_PT_transform_report_measure, OBJECT_OT_reset_locrot,OBJECT_OT_csv_reportgen,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard)
 
 
 register, unregister = bpy.utils.register_classes_factory(classes)
