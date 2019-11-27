@@ -23,13 +23,14 @@ bl_info = {
 }
 
 import bpy
-from . rename_copy import OBJECT_OT_rename_copy,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard
+from . rename_copy import OBJECT_OT_rename_copy,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard,OBJECT_OT_lock_parameters
 from . ui_panel import VIEW3D_PT_transform_report_pre,VIEW3D_PT_transform_report_setup, VIEW3D_PT_transform_report_measure
 from . reset_locrot import OBJECT_OT_reset_locrot
 from . csv_reportgen import OBJECT_OT_csv_reportgen
 
 
-classes = (OBJECT_OT_rename_copy,VIEW3D_PT_transform_report_pre,VIEW3D_PT_transform_report_setup,VIEW3D_PT_transform_report_measure, OBJECT_OT_reset_locrot,OBJECT_OT_csv_reportgen,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard)
+classes = (OBJECT_OT_rename_copy, OBJECT_OT_reset_locrot,OBJECT_OT_csv_reportgen,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard,VIEW3D_PT_transform_report_pre,OBJECT_OT_lock_parameters,
+VIEW3D_PT_transform_report_setup,VIEW3D_PT_transform_report_measure)
 
 
 register, unregister = bpy.utils.register_classes_factory(classes)

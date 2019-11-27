@@ -54,7 +54,7 @@ class VIEW3D_PT_transform_report():
 class VIEW3D_PT_transform_report_pre(VIEW3D_PT_transform_report, bpy.types.Panel):
 
     bl_label = "Preprocess File"
-    #bl_parent_id = "VIEW3D_PT_transform_report"
+    #bl_parent_id = "VIEW3D_PT_transform_report_setup"
     bl_options = {'DEFAULT_CLOSED'}
     
     def draw(self,context):
@@ -62,6 +62,7 @@ class VIEW3D_PT_transform_report_pre(VIEW3D_PT_transform_report, bpy.types.Panel
         scene = context.scene
         row = layout.row(align=True)
         row.operator("object.duplicate", text="Future delete objects")
+        row = layout.row(align=True)
         row.operator("wm.save_as_mainfile", text="Save as...")      
 class VIEW3D_PT_transform_report_setup( VIEW3D_PT_transform_report, bpy.types.Panel):
     # defining the first drop down panel of the addon
@@ -107,6 +108,11 @@ class VIEW3D_PT_transform_report_setup( VIEW3D_PT_transform_report, bpy.types.Pa
         #rotational tools, possibly view tools
         row = layout.box()
         row.label(text="Align Post-OP Object to Gold Standard object in unchanged area.")
+        row = layout.row(align=True)
+        self.current_active_object(context,row)
+        row = layout.row(align=True)
+        row.operator("object.lock_parameters", text="Lockdown Post-OP Object")
+        
         #ICP align unchanged volume parts
         #icp object labels
         #icp align button
@@ -114,7 +120,6 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
 
     bl_label = "Measure process"
     #bl_parent_id = "VIEW3D_PT_transform_report"
-    bl_options = {'DEFAULT_CLOSED'}
 
 
     def draw(self,context):
@@ -132,6 +137,8 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
         row.operator("object.rename_copy", text="Setup active object for measurement")
         #row = layout.row()
         #row.label(text="ICP Match Copy to Standard; goto Object Alignment Tab")
+        row = layout.box()
+        row.label(text="Match Measure Object to Gold-Standard and pick measure point.")
         row = layout.row()        
         row.operator("object.reset_locrot", text="Reset Location and Transform")
         #row = layout.row()
@@ -172,5 +179,10 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
             row.use_property_decorate = False
             row.prop(ob, "lock_rotation", text="", emboss=False, icon='DECORATE_UNLOCKED')
 
-        row = layout.row()        
-        row.operator("object.csv_reportgen",text="CSV Export results -> \-filename.csv-")
+        row = layout.row()
+        row.label(text="'Export results' saves active obj LocRot data")
+        row = layout.row()
+        row.label(text="under \-filename.csv and takes a screenshot.")
+        row = layout.row()
+        row.scale_y = 3.0        
+        row.operator("object.csv_reportgen",text="Export results")

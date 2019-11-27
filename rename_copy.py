@@ -19,6 +19,7 @@ class OBJECT_OT_rename_copy(bpy.types.Operator):
     bl_idname = "object.rename_copy"
     bl_label = "Minimal Operator"
     bl_description = "Rename Object and Setup Rotation Mode."
+    bl_options = {'REGISTER','UNDO'}
 
     def execute(self, context):
         rename_item ="POST_OP_COPY"
@@ -50,7 +51,7 @@ class OBJECT_OT_rename_copy(bpy.types.Operator):
             ob.data.materials.append(mat)
 
         #Set rotation mode for ICP match
-        bpy.context.active_object.rotation_mode = 'QUATERNION'
+        act_ob.rotation_mode = 'QUATERNION'
         return {'FINISHED'}
 
 #Operator for gold standard object
@@ -58,10 +59,11 @@ class OBJECT_OT_rename_gold_standard(bpy.types.Operator):
     bl_idname = "object.gold_standard"
     bl_label = "Minimal Operator"
     bl_description = "Rename Object and set color to gold standard."
-
+    bl_options = {'REGISTER','UNDO'}
     def execute(self, context):
         rename_item ="Gold_Standard"
         mat_color = (0.1, 1.0, 0.1, 1)
+        
         #get filename, check for filename
         if bpy.data.is_saved:
             filename = bpy.path.basename(bpy.data.filepath)
@@ -70,10 +72,9 @@ class OBJECT_OT_rename_gold_standard(bpy.types.Operator):
             filename = "Unsaved"
         new_name = rename_item + "_" + filename
         #rename with filename
-        bpy.context.active_object.name = new_name
+        act_ob.name = new_name
 
         #change material for better viewport visibility
-        ob = bpy.context.active_object
         # Get material
         mat = bpy.data.materials.get(rename_item)
         if mat is None:
@@ -81,13 +82,13 @@ class OBJECT_OT_rename_gold_standard(bpy.types.Operator):
             mat = bpy.data.materials.new(name=rename_item)
         # Assign it to object
         mat.diffuse_color =  mat_color
-        if ob.data.materials:
+        if act_ob.data.materials:
             # assign to 1st material slot
-            ob.data.materials[0] = mat
+            act_ob.data.materials[0] = mat
         else:
             # no slots
-            ob.data.materials.append(mat)
-        lock_parameters(ob)
+            act_ob.data.materials.append(mat)
+        lock_parameters(act_ob)
 
         return {'FINISHED'}
         #bpy.context.object.active_material.diffuse_color = (0.1, 1.0, 0.1, 1)
@@ -98,9 +99,12 @@ class OBJECT_OT_rename_post_op(bpy.types.Operator):
     bl_idname = "object.post_op"
     bl_label = "Minimal Operator"
     bl_description = "Rename Object and set color to Post OP."
-    
+    bl_options = {'REGISTER','UNDO'}
+
     def execute(self, context):
         rename_item ="Post_Op"
+        act_ob = context.active_object
+
         mat_color = (1.0, 0.1, 0.1, 1)
         if bpy.data.is_saved:
             filename = bpy.path.basename(bpy.data.filepath)
@@ -108,7 +112,7 @@ class OBJECT_OT_rename_post_op(bpy.types.Operator):
         else:
             filename = "Unsaved"
         new_name = rename_item + "_" + filename
-        bpy.context.active_object.name = new_name
+        act_ob.name = new_name
         ob = bpy.context.active_object
         # Get material
         mat = bpy.data.materials.get(rename_item)
@@ -123,5 +127,22 @@ class OBJECT_OT_rename_post_op(bpy.types.Operator):
         else:
             # no slots
             ob.data.materials.append(mat)
-        lock_parameters(ob)
+        context.active_object.rotation_mode = 'QUATERNION'
+        for value in range(0,3):
+            context.active_object.lock_scale[value] = True
+        return {'FINISHED'}
+
+class OBJECT_OT_lock_parameters(bpy.types.Operator):
+    bl_idname = "object.lock_parameters"
+    bl_label = "Minimal Operator"
+    bl_description = "Locks object transform rotation and scale."
+    bl_options = {'REGISTER','UNDO'}
+
+    
+    @classmethod
+    def poll(cls, context):
+        return context.object is not None
+
+    def execute(self, context):
+        lock_parameters(context.active_object)
         return {'FINISHED'}
