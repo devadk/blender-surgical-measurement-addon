@@ -24,6 +24,7 @@ class OBJECT_OT_rename_copy(bpy.types.Operator):
     def execute(self, context):
         rename_item ="POST_OP_COPY"
         mat_color = (0, 0.2, 1, 1)
+        act_ob = context.active_object
 
         if bpy.data.is_saved:
             filename = bpy.path.basename(bpy.data.filepath)
@@ -63,7 +64,8 @@ class OBJECT_OT_rename_gold_standard(bpy.types.Operator):
     def execute(self, context):
         rename_item ="Gold_Standard"
         mat_color = (0.1, 1.0, 0.1, 1)
-        
+        act_ob = context.active_object
+
         #get filename, check for filename
         if bpy.data.is_saved:
             filename = bpy.path.basename(bpy.data.filepath)
