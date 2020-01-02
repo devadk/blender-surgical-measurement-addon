@@ -59,9 +59,8 @@ class VIEW3D_PT_transform_report_pre(VIEW3D_PT_transform_report, bpy.types.Panel
     
     def draw(self,context):
         layout = self.layout
-        scene = context.scene
+        
         row = layout.row(align=True)
-        row.operator("object.duplicate", text="Future delete objects")
         row = layout.row(align=True)
         row.operator("wm.save_as_mainfile", text="Save as...")      
 class VIEW3D_PT_transform_report_setup( VIEW3D_PT_transform_report, bpy.types.Panel):
@@ -71,7 +70,7 @@ class VIEW3D_PT_transform_report_setup( VIEW3D_PT_transform_report, bpy.types.Pa
 
     def draw(self,context):
         layout = self.layout
-        scene = context.scene
+        
         layout.label(text="Addon von Adrian Kilian",icon="HAND")
 
         row = layout.box()
@@ -124,7 +123,7 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
 
     def draw(self,context):
         layout = self.layout
-        scene = context.scene
+        
         layout.use_property_split = True
         layout.use_property_decorate = False  # No animation.
         row = layout.box()
@@ -182,7 +181,7 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
         row = layout.row()
         row.label(text="'Export results' saves active obj LocRot data")
         row = layout.row()
-        row.label(text="under \-filename.csv and takes a screenshot.")
+        row.label(text="under -filename.csv and takes a screenshot.")
         row = layout.row()
         row.scale_y = 3.0        
         row.operator("object.csv_reportgen",text="Export results")

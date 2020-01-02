@@ -1,5 +1,6 @@
 import bpy
 import logging
+
 class OBJECT_OT_reset_locrot(bpy.types.Operator):
     bl_idname = "object.reset_locrot"
     bl_label = "Minimal Operator"

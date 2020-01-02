@@ -12,11 +12,11 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 bl_info = {
-    "name" : "Transform_Report_Addon",
+    "name" : "Transform Report Addon",
     "author" : "Adrian Kilian",
     "description" : "Measure an Objects Transform compared to previous state.",
-    "blender" : (2, 80, 0),
-    "version" : (0, 0, 3),
+    "blender" : (2, 81, 0),
+    "version" : (0, 0, 4),
     "location" : "View3D",
     "warning" : "",
     "category" : "Object"
@@ -27,9 +27,9 @@ from . rename_copy import OBJECT_OT_rename_copy,OBJECT_OT_rename_post_op,OBJECT_
 from . ui_panel import VIEW3D_PT_transform_report_pre,VIEW3D_PT_transform_report_setup, VIEW3D_PT_transform_report_measure
 from . reset_locrot import OBJECT_OT_reset_locrot
 from . csv_reportgen import OBJECT_OT_csv_reportgen
+from . preferences import ADDON_Transform_report_preferences
 
-
-classes = (OBJECT_OT_rename_copy, OBJECT_OT_reset_locrot,OBJECT_OT_csv_reportgen,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard,VIEW3D_PT_transform_report_pre,OBJECT_OT_lock_parameters,
+classes = (ADDON_Transform_report_preferences, OBJECT_OT_rename_copy, OBJECT_OT_reset_locrot,OBJECT_OT_csv_reportgen,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard,VIEW3D_PT_transform_report_pre,OBJECT_OT_lock_parameters,
 VIEW3D_PT_transform_report_setup,VIEW3D_PT_transform_report_measure)
 
 

@@ -101,20 +101,7 @@ class OBJECT_OT_csv_reportgen(bpy.types.Operator):
             wr.writerow(quat_headerlist)
             wr.writerow(quatlist)
             fp.close()
-            '''
-
-            #Euler rotation output
-            wr.writerow([""])
-            wr.writerow(["Rotation nach Euler:"])
-            wr.writerow(eul_headerlist)
-            wr.writerow(eulerlist)
-            #Quaternion rotation output
-            wr.writerow([""])
-            wr.writerow(["Rotation nach Quaternion:"])
-            wr.writerow(quat_headerlist)
-            wr.writerow(quatlist)
-            fp.close()
-            '''
+            
         print("Created CSV  File")
 
         
