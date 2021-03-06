@@ -17,12 +17,12 @@ def lock_parameters(act_ob):
 
 class OBJECT_OT_rename_copy(bpy.types.Operator):
     bl_idname = "object.rename_copy"
-    bl_label = "Minimal Operator"
+    bl_label = "Setup actual Measurement Object"
     bl_description = "Rename Object and Setup Rotation Mode."
     bl_options = {'REGISTER','UNDO'}
 
     def execute(self, context):
-        rename_item ="POST_OP_COPY"
+        rename_item ="MEASURE_OBJ"
         mat_color = (0, 0.2, 1, 1)
         act_ob = context.active_object
 
@@ -58,7 +58,7 @@ class OBJECT_OT_rename_copy(bpy.types.Operator):
 #Operator for gold standard object
 class OBJECT_OT_rename_gold_standard(bpy.types.Operator):
     bl_idname = "object.gold_standard"
-    bl_label = "Minimal Operator"
+    bl_label = "Setup Gold Standard Object"
     bl_description = "Rename Object and set color to gold standard."
     bl_options = {'REGISTER','UNDO'}
     def execute(self, context):
@@ -99,7 +99,7 @@ class OBJECT_OT_rename_gold_standard(bpy.types.Operator):
 
 class OBJECT_OT_rename_post_op(bpy.types.Operator):
     bl_idname = "object.post_op"
-    bl_label = "Minimal Operator"
+    bl_label = "Setup Post-OP Measurement object"
     bl_description = "Rename Object and set color to Post OP."
     bl_options = {'REGISTER','UNDO'}
 
@@ -126,6 +126,8 @@ class OBJECT_OT_rename_post_op(bpy.types.Operator):
         if ob.data.materials:
             # assign to 1st material slot
             ob.data.materials[0] = mat
+        elif act_ob.type == 'EMPTY':
+            print('empty has no materials')
         else:
             # no slots
             ob.data.materials.append(mat)
@@ -136,7 +138,7 @@ class OBJECT_OT_rename_post_op(bpy.types.Operator):
 
 class OBJECT_OT_lock_parameters(bpy.types.Operator):
     bl_idname = "object.lock_parameters"
-    bl_label = "Minimal Operator"
+    bl_label = "Lock relevant measurement parameters"
     bl_description = "Locks object transform rotation and scale."
     bl_options = {'REGISTER','UNDO'}
 

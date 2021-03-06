@@ -15,7 +15,7 @@ bl_info = {
     "name" : "Transform Report Addon",
     "author" : "Adrian Kilian",
     "description" : "Measure an Objects Transform compared to previous state.",
-    "blender" : (2, 81, 0),
+    "blender" : (2,90, 1),
     "version" : (0, 0, 4),
     "location" : "View3D",
     "warning" : "",
@@ -26,10 +26,11 @@ import bpy
 from . rename_copy import OBJECT_OT_rename_copy,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard,OBJECT_OT_lock_parameters
 from . ui_panel import VIEW3D_PT_transform_report_pre,VIEW3D_PT_transform_report_setup, VIEW3D_PT_transform_report_measure
 from . reset_locrot import OBJECT_OT_reset_locrot
-from . csv_reportgen import OBJECT_OT_csv_reportgen
+from . measure_empties import OBJECT_OT_add_measure_empty
+from . csv_reportgen import OBJECT_OT_csv_reportgen,OBJECT_OT_csv_gen_all_reports
 from . preferences import ADDON_Transform_report_preferences
 
-classes = (ADDON_Transform_report_preferences, OBJECT_OT_rename_copy, OBJECT_OT_reset_locrot,OBJECT_OT_csv_reportgen,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard,VIEW3D_PT_transform_report_pre,OBJECT_OT_lock_parameters,
+classes = (ADDON_Transform_report_preferences, OBJECT_OT_rename_copy, OBJECT_OT_reset_locrot,OBJECT_OT_add_measure_empty,OBJECT_OT_csv_reportgen,OBJECT_OT_csv_gen_all_reports,OBJECT_OT_rename_post_op,OBJECT_OT_rename_gold_standard,VIEW3D_PT_transform_report_pre,OBJECT_OT_lock_parameters,
 VIEW3D_PT_transform_report_setup,VIEW3D_PT_transform_report_measure)
 
 

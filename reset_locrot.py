@@ -3,11 +3,11 @@ import logging
 
 class OBJECT_OT_reset_locrot(bpy.types.Operator):
     bl_idname = "object.reset_locrot"
-    bl_label = "Minimal Operator"
+    bl_label = "Reset Location and Rotation and insert keyframe"
     bl_description = "Reset Location and Transform for active Object. Set Keyframe at Frame 1. Set Active Frame to End."
 
     def execute(self, context):
-        bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='MEDIAN')
+        bpy.ops.object.origin_set(type='ORIGIN_CURSOR')
         logging.info("Origin got set to Median Center.")
         bpy.ops.object.transforms_to_deltas(mode='LOC')
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)

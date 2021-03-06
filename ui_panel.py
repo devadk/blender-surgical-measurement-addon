@@ -62,7 +62,8 @@ class VIEW3D_PT_transform_report_pre(VIEW3D_PT_transform_report, bpy.types.Panel
         
         row = layout.row(align=True)
         row = layout.row(align=True)
-        row.operator("wm.save_as_mainfile", text="Save as...")      
+        row.operator("wm.save_as_mainfile", text="Save as...")    
+          
 class VIEW3D_PT_transform_report_setup( VIEW3D_PT_transform_report, bpy.types.Panel):
     # defining the first drop down panel of the addon
     bl_idname = "OBJECT_PT_transform_report_setup"
@@ -99,7 +100,7 @@ class VIEW3D_PT_transform_report_setup( VIEW3D_PT_transform_report, bpy.types.Pa
         row = layout.row(align=True)
         row.operator("object.gold_standard", text="Setup Gold Standard Object")
         row.operator("object.post_op", text="Setup Post-OP Object")
-
+        row.operator("object.rename_copy", text="Setup Measurement Object")
         # rotate to axis and ICP onto eachother!
         row = layout.box()
         row.label(text="Align Gold Standard obj to World Axes.")
@@ -127,21 +128,23 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
         layout.use_property_split = True
         layout.use_property_decorate = False  # No animation.
         row = layout.box()
-        row.label(text="duplicate Post-OP Object and setup as measurement object.")
+        row.label(text="Add measurement objects, realign and export results.")
         row = layout.row()
         self.current_active_object(context,row)
         row = layout.row(align=True)
-        row.operator("object.duplicate", text="Duplicate active object")
+        row.operator("view3d.snap_cursor_to_selected", text="Snap Cursor to Selected")
+        #row = layout.row(align=True)
+        #row.operator("object.measure_empty", text="Add Measurement empty")
         row = layout.row(align=True)
-        row.operator("object.rename_copy", text="Setup active object for measurement")
+        row.operator("object.parent_set", text="Parent To")
         #row = layout.row()
         #row.label(text="ICP Match Copy to Standard; goto Object Alignment Tab")
         row = layout.box()
         row.label(text="Match Measure Object to Gold-Standard and pick measure point.")
         row = layout.row()        
         row.operator("object.reset_locrot", text="Reset Location and Transform")
-        #row = layout.row()
-        #row.label(text="Now align copy object back to original")
+        row = layout.row()
+        row.label(text="Now align copy object back to original")
 
         #code from object panel
 
@@ -183,5 +186,6 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
         row = layout.row()
         row.label(text="under -filename.csv and takes a screenshot.")
         row = layout.row()
+        
         row.scale_y = 3.0        
         row.operator("object.csv_reportgen",text="Export results")
