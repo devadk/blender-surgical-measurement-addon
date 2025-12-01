@@ -37,8 +37,8 @@ show transforms of active object
 
 class VIEW3D_PT_transform_report():
     bl_space_type = 'VIEW_3D'
-    bl_region_type ="UI"
-    bl_category = "object distance measuring"    #Name des ganzen Panels
+    bl_region_type = "UI"
+    bl_category = "Surgical Measurements"
     
     @classmethod
     def poll(cls, context):
@@ -64,15 +64,14 @@ class VIEW3D_PT_transform_report_pre(VIEW3D_PT_transform_report, bpy.types.Panel
         row = layout.row(align=True)
         row.operator("wm.save_as_mainfile", text="Save as...")    
           
-class VIEW3D_PT_transform_report_setup( VIEW3D_PT_transform_report, bpy.types.Panel):
-    # defining the first drop down panel of the addon
+class VIEW3D_PT_transform_report_setup(VIEW3D_PT_transform_report, bpy.types.Panel):
     bl_idname = "OBJECT_PT_transform_report_setup"
-    bl_label = "Import & Prepare Objects"  #Name des Unterpunkts
+    bl_label = "Import & Prepare Objects"
 
-    def draw(self,context):
+    def draw(self, context):
         layout = self.layout
-        
-        layout.label(text="Addon von Adrian Kilian",icon="HAND")
+
+        layout.label(text="Surgical Measurement Tool", icon="OUTLINER_OB_MESH")
 
         row = layout.box()
         row.label(text="Import objects necessary for measurement.")
@@ -98,9 +97,9 @@ class VIEW3D_PT_transform_report_setup( VIEW3D_PT_transform_report, bpy.types.Pa
         row = layout.row(align=True)
         self.current_active_object(context,row)
         row = layout.row(align=True)
-        row.operator("object.gold_standard", text="Setup Gold Standard Object")
-        row.operator("object.post_op", text="Setup Post-OP Object")
-        row.operator("object.rename_copy", text="Setup Measurement Object")
+        row.operator("object.gold_standard", text="Setup Gold Standard", icon='SHADERFX')
+        row.operator("object.post_op", text="Setup Post-OP", icon='MESH_DATA')
+        row.operator("object.rename_copy", text="Setup Measurement", icon='EMPTY_AXIS')
         # rotate to axis and ICP onto eachother!
         row = layout.box()
         row.label(text="Align Gold Standard obj to World Axes.")
@@ -132,11 +131,11 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
         row = layout.row()
         self.current_active_object(context,row)
         row = layout.row(align=True)
-        row.operator("view3d.snap_cursor_to_selected", text="Snap Cursor to Selected")
-        #row = layout.row(align=True)
-        #row.operator("object.measure_empty", text="Add Measurement empty")
+        row.operator("view3d.snap_cursor_to_selected", text="Snap Cursor to Selected", icon='CURSOR')
         row = layout.row(align=True)
-        row.operator("object.parent_set", text="Parent To")
+        row.operator("object.measure_empty", text="Add Measurement Empty", icon='EMPTY_DATA')
+        row = layout.row(align=True)
+        row.operator("object.parent_set", text="Parent To", icon='LINKED')
         #row = layout.row()
         #row.label(text="ICP Match Copy to Standard; goto Object Alignment Tab")
         row = layout.box()
@@ -186,6 +185,6 @@ class VIEW3D_PT_transform_report_measure(VIEW3D_PT_transform_report, bpy.types.P
         row = layout.row()
         row.label(text="under -filename.csv and takes a screenshot.")
         row = layout.row()
-        
-        row.scale_y = 3.0        
-        row.operator("object.csv_reportgen",text="Export results")
+
+        row.scale_y = 3.0
+        row.operator("object.csv_reportgen", text="Export Results", icon='EXPORT')
